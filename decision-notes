@@ -26,6 +26,14 @@ question ideas:
 
 13. What factors dictate minutes played? - Ali
 
+Reason of the three questions: three different response types (binary, count, continuous).
+1-03 Dec 2026 (Uzair): Goals conceded modelled with Poisson regression (count outcome).
+Candidates: null, venue, rank, venue + rank, venue * rank. Chosen: venue + rank.
+Reason: lowest AIC (101.85 vs 103.70 next best); interaction not needed (LRT p about 0.72).
+No overdispersion (dispersion 0.58); goodness of fit p about 0.87; no influential matches.
+
+
+
 
 
 
