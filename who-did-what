@@ -1,3 +1,4 @@
 01-03 Dec 2026, Uzair: goals conceded EDA, 3 plots, 5 Poisson models, AIC/LRT selection, diagnostics, rate ratios
 
-14 dec, Jui-Yen: injured, previous injuries, training load EDA weeks 4,5,6 (Binomial and Poisson regression + residuals and diagnostics)
+14 dec, Jui-Yen: injured, previous injuries, training load EDA weeks 4,5,6 (Binomial and Poisson regression + residuals and diagnostics) 
+- under Week_4_5_6_EDA.R , EDAplot1.pdf, poissonEDAplot.pdf
