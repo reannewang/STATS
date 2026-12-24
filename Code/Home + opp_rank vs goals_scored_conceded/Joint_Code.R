@@ -1,13 +1,6 @@
 # Ashford FC: how do venue and opponent strength affect
 # goals scored and goals conceded?
 
-matches <- read.csv("data/ashford_matches.csv")
-
-# Away is the baseline, so model coefficients compare Home with Away
-matches$home_away <- factor(matches$home_away, levels = c("Away", "Home"))
-
-dir.create("outputs", showWarnings = FALSE)
-
 str(matches)
 summary(matches)
 colSums(is.na(matches))
@@ -105,6 +98,7 @@ exp(5 * coef(final_s)["opponent_rank"])
 
 # Sensitivity check: refit without the 8-goal match
 no8 <- matches[matches$goals_scored < 8, ]
+c(mean = mean(no8$goals_scored), var = var(no8$goals_scored))
 final_s_sub <- glm(goals_scored ~ home_away + opponent_rank, family = poisson, data = no8)
 summary(final_s_sub)
 rate_ratios(final_s_sub)
@@ -171,3 +165,28 @@ results <- rbind(
 )
 results
 write.csv(results, "outputs/table1_rate_ratios.csv", row.names = FALSE)
+
+# Figure 1: goals by opponent rank and venue, with fitted Poisson curves
+set.seed(6134)   # keeps the jitter the same each run
+
+plot_panel <- function(y, model, label) {
+  cols   <- c(Away = "red", Home = "blue")
+  shapes <- c(Away = 17, Home = 16)
+  v <- as.character(matches$home_away)
+  plot(jitter(matches$opponent_rank, 0.5), jitter(matches[[y]], 0.3),
+       col = cols[v], pch = shapes[v],
+       xlab = "Opponent rank (1 = strongest)", ylab = label, main = label)
+  for (h in names(cols)) {
+    grid <- data.frame(home_away = factor(h, levels = c("Away", "Home")),
+                       opponent_rank = 1:24)
+    lines(1:24, predict(model, grid, type = "response"), col = cols[h], lwd = 2)
+  }
+}
+
+png("outputs/figure1.png", width = 2000, height = 900, res = 200)
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+plot_panel("goals_scored", final_s, "Goals scored")
+legend("topleft", c("Home", "Away"), col = c("blue", "red"),
+       pch = c(16, 17), lwd = 2, bty = "n")
+plot_panel("goals_conceded", final_c, "Goals conceded")
+dev.off()
