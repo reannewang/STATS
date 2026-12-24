@@ -1,4 +1,7 @@
-01-03 Dec 2026, Uzair: goals conceded EDA, 3 plots, 5 Poisson models, AIC/LRT selection, diagnostics, rate ratios
+01-03 Dec 2026, Uzair Sheikh: goals conceded EDA, 3 plots, 5 Poisson models, AIC/LRT selection, diagnostics, rate ratios
 
 14 dec, Jui-Yen: injured, previous injuries, training load EDA weeks 4,5,6 (Binomial and Poisson regression + residuals and diagnostics) 
 - under Week_4_5_6_EDA.R , EDAplot1.pdf, poissonEDAplot.pdf
+24/12 Uzair Sheikh: provided my part of the draft for the group report, edited the R code to reflect changes/additions made for the group report, I am doing the sections 
+of the model choice,selection and fit, the results/interpretation and also the conclusion for mine and zahra's section of the group project
+I have spent time running the R code again and ensuring the draft is properly up to standard for my side of the report and will continue to check.
