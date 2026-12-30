@@ -1,5 +1,8 @@
 # Ashford FC: how do venue and opponent strength affect
 # goals scored and goals conceded?
+matches <- read.csv("data/ashford_matches.csv")
+matches$home_away <- factor(matches$home_away, levels = c("Away", "Home"))
+dir.create("outputs", showWarnings = FALSE)
 
 str(matches)
 summary(matches)
